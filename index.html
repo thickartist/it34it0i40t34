@@ -5,109 +5,142 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-body {
-  margin: 0;
-  background: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-/* Frame cinematic */
-.video-frame {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000;
 }
 
-/* Gambar auto semua rasio */
-.video-frame img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+a{
+    display:block;
+    width:100%;
+    height:100%;
+    text-decoration:none;
+}
+
+/* Frame Full Screen */
+.video-frame{
+    position:relative;
+    width:100vw;
+    height:100dvh; /* Full tinggi layar HP */
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Gambar Full Layar */
+.video-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
 }
 
 /* Overlay bawah */
-.video-frame::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 30%;
-  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+.video-frame::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:100%;
+    height:30%;
+    background:linear-gradient(to top,rgba(0,0,0,.8),transparent);
 }
 
-/* 🔥 Play button FIX */
-.play-button {
-  position: absolute;
-  width: 75px;
-  height: 75px;
-  background: rgba(0,0,0,0.4);
-  border-radius: 50%;
-  border: 2px solid rgba(255,255,255,0.8);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
+/* Play Button */
+.play-button{
+    position:absolute;
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    background:rgba(0,0,0,.45);
+    border:2px solid rgba(255,255,255,.9);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:.2s;
 }
 
-/* Icon kecil */
-.play-button::before {
-  content: "▶";
-  color: white;
-  font-size: 26px;
-  margin-left: 3px;
+.play-button::before{
+    content:"▶";
+    color:#fff;
+    font-size:28px;
+    margin-left:4px;
 }
 
-/* Hover */
-.video-frame:hover .play-button {
-  background: rgba(0,0,0,0.6);
-  transform: scale(1.05);
+.video-frame:hover .play-button{
+    transform:scale(1.08);
+    background:rgba(0,0,0,.6);
 }
 
-/* Klik */
-.video-frame:active .play-button {
-  transform: scale(0.95);
+.video-frame:active .play-button{
+    transform:scale(.95);
 }
 
-/* Progress */
-.controls {
-  position: absolute;
-  bottom: 15px;
-  width: 90%;
+/* Progress Bar */
+.controls{
+    position:absolute;
+    left:5%;
+    bottom:18px;
+    width:90%;
 }
 
-.progress {
-  width: 100%;
-  height: 3px;
-  background: rgba(255,255,255,0.3);
-  position: relative;
+.progress{
+    width:100%;
+    height:3px;
+    background:rgba(255,255,255,.3);
+    position:relative;
 }
 
-.progress::after {
-  content: "";
-  width: 25%;
-  height: 100%;
-  background: white;
-  position: absolute;
+.progress::after{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:25%;
+    height:100%;
+    background:#fff;
+}
+
+/* Responsif */
+@media (max-width:768px){
+    .play-button{
+        width:65px;
+        height:65px;
+    }
+
+    .play-button::before{
+        font-size:24px;
+    }
 }
 </style>
 </head>
 
 <body>
+
 <a href="https://t.co/GvSVl3M0Gn">
 
-  <div class="video-frame">
+    <div class="video-frame">
 
-    <img src="https://cdn.aceimg.com/qE2ZOJZKa.png">
+        <img src="https://cdn.aceimg.com/qE2ZOJZKa.png" alt="Thumbnail">
 
-    <div class="play-button"></div>
+        <div class="play-button"></div>
 
-  </div>
+        <div class="controls">
+            <div class="progress"></div>
+        </div>
+
+    </div>
+
 </a>
 
 </body>
